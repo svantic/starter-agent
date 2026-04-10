@@ -1,0 +1,59 @@
+domain: starter
+version: "1.0"
+description: A simple utility agent — calculator, time, and unit conversion.
+auth:
+  type: none
+
+tools:
+  - name: calculate
+    description: Perform basic arithmetic — add, subtract, multiply, or divide two numbers.
+    method: POST
+    path: /calculate
+    parameters:
+      - name: operator
+        in: body
+        type: string
+        enum: [add, subtract, multiply, divide]
+        required: true
+        description: The arithmetic operation to perform
+      - name: a
+        in: body
+        type: number
+        required: true
+        description: First operand
+      - name: b
+        in: body
+        type: number
+        required: true
+        description: Second operand
+
+  - name: get_current_time
+    description: Returns the current date and time in a given timezone.
+    method: GET
+    path: /time
+    parameters:
+      - name: timezone
+        in: query
+        type: string
+        description: "IANA timezone (e.g. America/New_York). Defaults to UTC."
+
+  - name: convert_units
+    description: "Convert a value between units: temperature (C/F/K), distance (km/mi/m/ft), weight (kg/lb/oz/g)."
+    method: POST
+    path: /convert
+    parameters:
+      - name: value
+        in: body
+        type: number
+        required: true
+        description: The numeric value to convert
+      - name: from
+        in: body
+        type: string
+        required: true
+        description: "Source unit (e.g. celsius, km, kg)"
+      - name: to
+        in: body
+        type: string
+        required: true
+        description: "Target unit (e.g. fahrenheit, mi, lb)"

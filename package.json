@@ -1,0 +1,23 @@
+{
+	"name": "@svantic/starter-agent",
+	"version": "1.0.0",
+	"description": "A hello-world Svantic agent — calculator, time, and unit conversion. Clone, configure, run.",
+	"type": "module",
+	"main": "src/agent.ts",
+	"scripts": {
+		"dev": "npx tsx src/agent.ts",
+		"build": "tsc",
+		"start": "node dist/agent.js",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"forge": "npx svantic forge tool --spec specs/starter.yaml --out src/generated/"
+	},
+	"dependencies": {
+		"@svantic/sdk": "^0.2.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"typescript": "^5.6.0",
+		"vitest": "^4.0.0"
+	}
+}
